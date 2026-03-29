@@ -57,13 +57,12 @@ function adicionarCandidato() {
     }
     //Criar novo objeto candidato
     // TODO: Adicionar ao array candidatos
-    const novoCandidato = 
-        {
-            nome:nome,
-            idade: idade,
-            horasVoo: horasVoo,
-            notaPsico: notaPsico
-        };
+    const novoCandidato = {
+        nome:nome,
+        idade: idade,
+        horasVoo: horasVoo,
+        notaPsico: notaPsico
+    };
     candidatos.push(novoCandidato);
     // Avaliar o candidato
     const isApto = avaliarCandidato(novoCandidato);
@@ -72,7 +71,7 @@ function adicionarCandidato() {
     if (isApto) {
         resultado.innerHTML = `${nome} foi <strong>APROVADO</strong> para a Missão Marte 2030!`;
         resultado.className = "apto";
-    } else {
+    }else {
         resultado.innerHTML = `${nome} foi <strong>REPROVADO</strong>. Não atende aos critérios da missão.`;
         resultado.className = "inapto";
     }
@@ -108,7 +107,7 @@ function exibirResultados() {
                 <small>Idade: ${c.idade} | Voo: ${c.horasVoo}h | Psico: ${c.notaPsico}</small>
             </div>`
         ).join("");
-    } else {
+    }else {
         aptosColumn.innerHTML = '<div class="empty-message">Nenhum candidato apto</div>';
     }
     // Preencher coluna de Inaptos
@@ -136,7 +135,7 @@ function exibirResultados() {
                 <small>Idade: ${c.idade} | Voo: ${c.horasVoo}h | Psico: ${c.notaPsico}</small>
             </div>`
         ).join("");
-        }else {
+    }else {
         maiorIdadeColumn.innerHTML = '<div class="empty-message"> Nenhum candidato maior </div>';
     }
     // TODO: Preencher coluna de horas de voo mais de 2000
@@ -148,7 +147,7 @@ function exibirResultados() {
                 <small>Idade: ${c.idade} | Voo: ${c.horasVoo}h | Psico: ${c.notaPsico}</small>
             </div>`
         ).join("");
-        }else {
+    }else {
         maiorVooColumn.innerHTML = '<div class="empty-message"> Nenhum candidato maior </div>';
     }
     // TODO: Preencher coluna de psico mais de 8
@@ -163,14 +162,13 @@ function exibirResultados() {
         }else {
         maiorPsicoColumn.innerHTML = '<div class="empty-message"> Nenhum candidato maior </div>';
     }
-
     // Calcular estatísticas
     const total = candidatos.length;
     // TODO: Calcular taxa de aprovação, idade media e media de voo
     const somaAprov = aptos.length;
     const porcentagemAprov= Math.trunc(somaAprov/total*100);
-
-        const somaIdade = candidatos.reduce((somaIdade, candidatos)=>{
+    
+    const somaIdade = candidatos.reduce((somaIdade, candidatos)=>{
         return somaIdade+candidatos.idade;
         },0);
     const mediaIdade = Math.trunc(somaIdade/total);
